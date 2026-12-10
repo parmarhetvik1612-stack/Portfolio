@@ -110,6 +110,34 @@
             box-shadow: 0 4px 14px rgba(17, 24, 39, 0.22);
         }
 
+        /* Currency toggle (styled like the nav links) */
+        .cur-toggle { display:flex; align-items:center; gap:0.4rem; }
+        .cur-toggle button {
+            position: relative;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+            color: #4B5563;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .cur-toggle button:hover {
+            color: #111827;
+            background: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
+            transform: translateY(-1px);
+        }
+        .cur-toggle button.active {
+            color: #FFFFFF;
+            background: #111827;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.22);
+        }
+        @media (max-width: 900px) { .cur-toggle button { padding: 7px 11px; font-size: 0.78rem; } }
+
         /* Light Editorial Hero */
         .hero-light {
             background: var(--light-bg);
@@ -857,6 +885,7 @@
             <a href="#hero">Overview</a>
             <a href="#doors">Behind The Doors</a>
             <a href="#estimator">Quote Builder</a>
+           <div class="cur-toggle" role="group" aria-label="Currency"><button type="button" id="cur-inr" onclick="setCurrency('INR')">₹ INR</button><button type="button" id="cur-usd" onclick="setCurrency('USD')">$ USD</button></div>
            <a href="#contact" class="shiny-btn" style="padding:9px 18px;font-size:0.82rem;">Commission Now →</a>
         </nav>
     </header>
@@ -895,7 +924,7 @@
             <!-- Door 1: Landing Page -->
             <div class="door-frame opened" onclick="openDoor(0, this)">
                 <div class="door-inside-hint">
-                    <span style="font-size:1.3rem;">₹2,499</span>
+                    <span class="js-pkg-price" data-pkg="Landing Page" style="font-size:1.3rem;">₹4,999</span>
                     <span>Click to Inspect</span>
                 </div>
                 <div class="door-leaf door-blue">
@@ -907,7 +936,7 @@
             <!-- Door 2: Business Website -->
             <div class="door-frame" onclick="openDoor(1, this)">
                 <div class="door-inside-hint">
-                    <span style="font-size:1.3rem;">₹4,999</span>
+                    <span class="js-pkg-price" data-pkg="Business Website" style="font-size:1.3rem;">₹9,999</span>
                     <span>Click to Inspect</span>
                 </div>
                 <div class="door-leaf door-slate">
@@ -919,7 +948,7 @@
             <!-- Door 3: Product Store -->
             <div class="door-frame" onclick="openDoor(2, this)">
                 <div class="door-inside-hint">
-                    <span style="font-size:1.3rem;">₹5,999</span>
+                    <span class="js-pkg-price" data-pkg="Product Store" style="font-size:1.3rem;">₹14,999</span>
                     <span>Click to Inspect</span>
                 </div>
                 <div class="door-leaf door-sage">
@@ -931,7 +960,7 @@
             <!-- Door 4: Redesign & Setup -->
             <div class="door-frame" onclick="openDoor(3, this)">
                 <div class="door-inside-hint">
-                    <span style="font-size:1.3rem;">₹1,999</span>
+                    <span class="js-pkg-price" data-pkg="Redesign & Setup" style="font-size:1.3rem;">₹4,999</span>
                     <span>Click to Inspect</span>
                 </div>
                 <div class="door-leaf door-amber">
@@ -959,7 +988,7 @@
 
             <div style="background:#0E0F12;padding:1.6rem;border-radius:16px;border:1px solid rgba(255,255,255,0.08);text-align:center;">
                 <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:#9CA3AF;">One-Time Investment</div>
-                <div style="font-size:2.4rem;font-weight:800;color:#FFFFFF;margin:0.3rem 0 1rem;" id="door-price">₹2,499</div>
+                <div style="font-size:2.4rem;font-weight:800;color:#FFFFFF;margin:0.3rem 0 1rem;" id="door-price">₹4,999</div>
                <a href="#estimator" onclick="selectFromDoor()" class="shiny-btn" style="width:100%;">
     Configure This Package →
 </a>
@@ -1017,7 +1046,7 @@
 
                 <div class="total-display">
                     <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#9CA3AF;">Estimated Total</div>
-                    <div style="font-size:2.2rem;font-weight:800;color:#FDE68A;transition:transform 0.15s;" id="total-cost">₹2,499</div>
+                    <div style="font-size:2.2rem;font-weight:800;color:#FDE68A;transition:transform 0.15s;" id="total-cost">₹4,999</div>
                     <div style="font-size:0.82rem;color:#CBD5E1;margin-top:4px;" id="total-desc">Landing Page • Ready in 2–3 Days</div>
                 </div>
             </div>
@@ -1034,24 +1063,24 @@
                     </div>
                     <div class="input-group">
                         <label>Website Package</label>
-                        <input type="hidden" id="pkgSelect" value="Landing Page" data-price="2499" data-time="Ready in 2–3 Days">
+                        <input type="hidden" id="pkgSelect" value="Landing Page" data-price="4999" data-time="Ready in 2–3 Days">
                         <div class="custom-select" id="customPkgDropdown">
                             <div class="select-trigger" onclick="toggleDropdown()">
-                                <span id="selectedPkgLabel">Landing Page (₹2,499)</span>
+                                <span id="selectedPkgLabel">Landing Page (₹4,999)</span>
                                 <span style="font-size:0.75rem;color:#9CA3AF;">▼</span>
                             </div>
                             <div class="select-options">
-                                <div class="select-option selected" data-value="Landing Page" data-price="2499" data-time="Ready in 2–3 Days" onclick="chooseOption(this)">
-                                    <span>Landing Page</span><span>₹2,499</span>
+                                <div class="select-option selected" data-value="Landing Page" data-price="4999" data-time="Ready in 2–3 Days" onclick="chooseOption(this)">
+                                    <span>Landing Page</span><span class="js-pkg-price" data-pkg="Landing Page">₹4,999</span>
                                 </div>
-                                <div class="select-option" data-value="Business Website" data-price="4999" data-time="Ready in 5–7 Days" onclick="chooseOption(this)">
-                                    <span>Business Website</span><span>₹4,999</span>
+                                <div class="select-option" data-value="Business Website" data-price="9999" data-time="Ready in 5–7 Days" onclick="chooseOption(this)">
+                                    <span>Business Website</span><span class="js-pkg-price" data-pkg="Business Website">₹9,999</span>
                                 </div>
-                                <div class="select-option" data-value="Product Store" data-price="5999" data-time="Ready in 5–7 Days" onclick="chooseOption(this)">
-                                    <span>Product Store</span><span>₹5,999</span>
+                                <div class="select-option" data-value="Product Store" data-price="14999" data-time="Ready in 5–7 Days" onclick="chooseOption(this)">
+                                    <span>Product Store</span><span class="js-pkg-price" data-pkg="Product Store">₹14,999</span>
                                 </div>
-                                <div class="select-option" data-value="Redesign & Setup" data-price="1999" data-time="Ready in 2–4 Days" onclick="chooseOption(this)">
-                                    <span>Redesign & Setup</span><span>₹1,999</span>
+                                <div class="select-option" data-value="Redesign & Setup" data-price="4999" data-time="Ready in 2–4 Days" onclick="chooseOption(this)">
+                                    <span>Redesign & Setup</span><span class="js-pkg-price" data-pkg="Redesign & Setup">₹4,999</span>
                                 </div>
                             </div>
                         </div>
@@ -1059,10 +1088,10 @@
                     <div class="input-group">
                         <label>Optional Add-ons (Click to Select)</label>
                         <div class="addons">
-                            <div class="addon-btn" data-name=".IN Domain" data-cost="799" onclick="toggleAddon(this)"><span>.IN Domain</span><span>+₹799</span></div>
-                            <div class="addon-btn" data-name="48h Express" data-cost="999" onclick="toggleAddon(this)"><span>48h Express</span><span>+₹999</span></div>
-                            <div class="addon-btn" data-name="Google Maps Setup" data-cost="499" onclick="toggleAddon(this)"><span>Maps Setup</span><span>+₹499</span></div>
-                            <div class="addon-btn" data-name="Logo Design" data-cost="699" onclick="toggleAddon(this)"><span>Custom Logo</span><span>+₹699</span></div>
+                            <div class="addon-btn" data-name=".IN Domain" data-cost="999" onclick="toggleAddon(this)"><span>.IN Domain</span><span class="js-addon-price" data-addon=".IN Domain">+₹999</span></div>
+                            <div class="addon-btn" data-name="48h Express" data-cost="1499" onclick="toggleAddon(this)"><span>48h Express</span><span class="js-addon-price" data-addon="48h Express">+₹1,499</span></div>
+                            <div class="addon-btn" data-name="Google Maps Setup" data-cost="799" onclick="toggleAddon(this)"><span>Maps Setup</span><span class="js-addon-price" data-addon="Google Maps Setup">+₹799</span></div>
+                            <div class="addon-btn" data-name="Logo Design" data-cost="1499" onclick="toggleAddon(this)"><span>Custom Logo</span><span class="js-addon-price" data-addon="Logo Design">+₹1,499</span></div>
                         </div>
                     </div>
                     <div class="input-group">
@@ -1132,33 +1161,89 @@
              box.style.transform = 'translateY(0) scale(1)';
          }, 300);
      }, 3200);
+        // 1b. Pricing (edit the numbers here) + INR/USD toggle
+        const PRICES = {
+            pkg: {
+                'Landing Page':     { INR: 4999, USD: 149 },
+                'Business Website': { INR: 9999, USD: 299 },
+                'Product Store':    { INR: 14999, USD: 399 },
+                'Redesign & Setup': { INR: 4999, USD: 129 }
+            },
+            addon: {
+                '.IN Domain':        { INR: 999, USD: 15 },
+                '48h Express':       { INR: 1499, USD: 25 },
+                'Google Maps Setup': { INR: 799, USD: 12 },
+                'Logo Design':       { INR: 1499, USD: 20 }
+            }
+        };
+
+        let currency = 'INR';
+        try {
+            const savedCur = localStorage.getItem('currency');
+            if (savedCur === 'INR' || savedCur === 'USD') {
+                currency = savedCur;
+            } else {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                currency = /^Asia\/(Kolkata|Calcutta)$/.test(tz) ? 'INR' : 'USD';
+            }
+        } catch (err) {}
+
+        function fmt(n) {
+            return currency === 'INR' ? '\u20B9' + n.toLocaleString('en-IN') : '$' + n.toLocaleString('en-US');
+        }
+
+        function setCurrency(c) {
+            currency = c;
+            try { localStorage.setItem('currency', c); } catch (err) {}
+            refreshPrices();
+        }
+
+        function refreshPrices() {
+            document.querySelectorAll('.js-pkg-price').forEach(el => {
+                el.textContent = fmt(PRICES.pkg[el.getAttribute('data-pkg')][currency]);
+            });
+            document.querySelectorAll('.js-addon-price').forEach(el => {
+                el.textContent = '+' + fmt(PRICES.addon[el.getAttribute('data-addon')][currency]);
+            });
+            const doorTitle = document.getElementById('door-title');
+            const doorPrice = document.getElementById('door-price');
+            if (doorTitle && doorPrice && PRICES.pkg[doorTitle.textContent]) {
+                doorPrice.textContent = fmt(PRICES.pkg[doorTitle.textContent][currency]);
+            }
+            const pkgName = document.getElementById('pkgSelect').value;
+            document.getElementById('selectedPkgLabel').textContent = `${pkgName} (${fmt(PRICES.pkg[pkgName][currency])})`;
+            document.getElementById('cur-inr').classList.toggle('active', currency === 'INR');
+            document.getElementById('cur-usd').classList.toggle('active', currency === 'USD');
+            calcPrice();
+        }
+
         // 2. Interactive 3D Swinging Doors Data & Switcher
         const doorServices = new Array(
             {
                 tag: 'TIER 01 • READY IN 2–3 DAYS',
                 title: 'Landing Page',
-                price: '₹2,499',
+                price: '₹4,999',
                 desc: 'A sharp, high-converting single-page digital flagship built with smooth animations and instant WhatsApp lead capture.',
                 features: new Array('✓ Bespoke Glass & 3D UI', '✓ 100% Mobile Responsive', '✓ Direct WhatsApp Button', '✓ Sub-Second Load Speed')
             },
             {
                 tag: 'TIER 02 • READY IN 5–7 DAYS',
                 title: 'Business Website',
-                price: '₹4,999',
+                price: '₹9,999',
                 desc: 'A complete multi-page digital headquarters structured across dedicated pages for established brands and enterprises.',
                 features: new Array('✓ Up to 5 Custom Pages', '✓ Service & Photo Gallery', '✓ Google Maps & Lead Form', '✓ Fast GPU Animations')
             },
             {
                 tag: 'TIER 03 • READY IN 5–7 DAYS',
                 title: 'Product Store',
-                price: '₹5,999',
+                price: '₹14,999',
                 desc: 'An organized digital showcase allowing customers to browse your product catalog and order directly via WhatsApp.',
                 features: new Array('✓ Filterable Product Grid', '✓ Order via WhatsApp Cart', '✓ Custom Brand Palette', '✓ Zero Commission Fees')
             },
             {
                 tag: 'TIER 04 • READY IN 2–4 DAYS',
                 title: 'Redesign & Setup',
-                price: '₹1,999',
+                price: '₹4,999',
                 desc: 'Modernize an outdated site with cleaner typography, custom domain configuration, and free SSL security.',
                 features: new Array('✓ Modern UI Makeover', '✓ Custom Domain (.in/.com)', '✓ Free SSL Certificate', '✓ Speed Optimization')
             }
@@ -1174,7 +1259,7 @@
             const data = doorServices[index];
             document.getElementById('door-tag').textContent = data.tag;
             document.getElementById('door-title').textContent = data.title;
-            document.getElementById('door-price').textContent = data.price;
+            document.getElementById('door-price').textContent = fmt(PRICES.pkg[data.title][currency]);
             document.getElementById('door-desc').textContent = data.desc;
 
             const listEl = document.getElementById('door-features');
@@ -1216,7 +1301,7 @@
             hiddenInput.setAttribute('data-price', price);
             hiddenInput.setAttribute('data-time', time);
 
-            document.getElementById('selectedPkgLabel').textContent = `${val} (₹${parseInt(price, 10).toLocaleString('en-IN')})`;
+            document.getElementById('selectedPkgLabel').textContent = `${val} (${fmt(PRICES.pkg[val][currency])})`;
             document.querySelectorAll('.select-option').forEach(opt => opt.classList.remove('selected'));
             optionEl.classList.add('selected');
 
@@ -1233,12 +1318,12 @@
 
         function calcPrice() {
             const hiddenInput = document.getElementById('pkgSelect');
-            let sum = parseInt(hiddenInput.getAttribute('data-price'), 10);
-            document.querySelectorAll('.addon-btn.active').forEach(a => sum += parseInt(a.getAttribute('data-cost'), 10));
+            let sum = PRICES.pkg[hiddenInput.value][currency];
+            document.querySelectorAll('.addon-btn.active').forEach(a => sum += PRICES.addon[a.getAttribute('data-name')][currency]);
             const costEl = document.getElementById('total-cost');
             costEl.style.transform = 'scale(1.1)';
             setTimeout(() => costEl.style.transform = 'scale(1)', 160);
-            costEl.textContent = '₹' + sum.toLocaleString('en-IN');
+            costEl.textContent = fmt(sum);
             document.getElementById('total-desc').textContent = `${hiddenInput.value} • ${hiddenInput.getAttribute('data-time')}`;
         }
         function showClassicAlert(inputEl, message) {
@@ -1285,7 +1370,7 @@
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
         const waUrl = isMobile
             ? "whatsapp://send?phone=918200816762&text=" + msg
-            : "https://whatsapp.com" + msg;
+            : "https://api.whatsapp.com/send?phone=918200816762&text=" + msg;
         window.location.href = waUrl;
         }
         // 5. 3D Interactive Asteroid Belt Planet Engine
@@ -1591,6 +1676,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+
+        refreshPrices();
 </script>
 </body>
 </html>
