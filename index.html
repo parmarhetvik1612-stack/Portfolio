@@ -241,7 +241,88 @@ body.lock{overflow:hidden}
 .projects-cta{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;color:#9CA3AF;font-size:.95rem}
 @media(max-width:900px){.proj-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.proj-card:hover .eye-iris{animation:none}.proj-card:hover .pv-words,.proj-card:hover .eye-shape{transform:none}}
+
+/* ---- How it works & FAQ ---- */
+.how-section,.faq-section{position:relative;z-index:2;padding:5.5rem 6%;max-width:1200px;margin:0 auto;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:left;margin-bottom:2.8rem}
+.how-step{background:var(--dark-900);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:1.8rem 1.5rem;transition:border-color .25s}
+.how-step:hover{border-color:var(--gold)}
+.how-num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-bottom:1.1rem;background:var(--gold);color:#111827;font-weight:800;font-size:1.05rem;box-shadow:0 0 18px rgba(253,230,138,.35)}
+.how-step h3{color:#fff;font-size:1.15rem;margin-bottom:.5rem}
+.how-step p{color:#9CA3AF;font-size:.9rem}
+.faq-list{max-width:820px;margin:0 auto 2.8rem;display:grid;gap:.9rem;text-align:left}
+.faq-item{background:var(--dark-900);border:1px solid rgba(255,255,255,.1);border-radius:16px;transition:border-color .25s,box-shadow .25s}
+.faq-item:hover,.faq-item[open]{border-color:rgba(253,230,138,.6)}
+.faq-item[open]{box-shadow:0 12px 34px rgba(253,230,138,.07)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 1.4rem;color:#fff;font-weight:700;font-size:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:16px}
+.faq-item summary i{position:relative;flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.06);transition:background .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.faq-item summary i::before,.faq-item summary i::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--gold);transition:background .25s,transform .25s}
+.faq-item summary i::after{transform:rotate(90deg)}
+.faq-item[open] summary i{background:var(--gold);transform:rotate(180deg)}
+.faq-item[open] summary i::before,.faq-item[open] summary i::after{background:#111827}
+.faq-item[open] summary i::after{transform:rotate(0)}
+.faq-item p{padding:0 1.4rem 1.3rem;color:#9CA3AF;font-size:.92rem;max-width:68ch}
+@media(max-width:1000px){.how-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.how-grid{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long does it take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Landing Page is usually ready in 2–3 days. A Redesign takes 2–4 days, and a Business Website or Product Store takes 5–7 days. If you’re in a hurry, the 48h Express add-on speeds things up. These are targets, and they depend on you sending your text, photos and logo on time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I own the website?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ownership and payment terms are agreed in writing, on WhatsApp or email, before any work starts, so you know exactly where you stand. You just need to confirm that the text, photos and logos you give me are yours to use."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is hosting included?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I launch your site on Netlify hosting with SSL security, so it loads fast and shows the secure padlock. What’s covered in your package, and the cost of an optional .IN domain, is confirmed with you on WhatsApp before work starts. There are no surprises later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do you need from me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your business name, the text you want on the site, your photos and your logo, plus your city and business type. If you don’t have a logo yet, I can design one as an add-on. Don’t worry if some things aren’t ready. We can sort it out on WhatsApp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my website work on mobile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every package is 100% mobile responsive, so it looks and works properly on phones, tablets and computers. Most of your customers will open it from their phone first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get started?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fill in the Quote Builder on this page and press the button. It opens WhatsApp with your details already written, and you can read and edit the message before sending. You can also message me directly on WhatsApp or call."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div id="scroll-progress-bar"></div>
@@ -369,6 +450,32 @@ body.lock{overflow:hidden}
   <div class="projects-cta"><span>Want a site like these for your business?</span><a href="#estimator" class="shiny-btn">Get Your Quote →</a></div>
 </section>
 
+<section class="how-section" id="how">
+  <h2 class="doors-heading">How it works</h2>
+  <p class="doors-sub">Four simple steps from your first message to a live website.</p>
+  <div class="how-grid">
+    <div class="how-step"><span class="how-num">1</span><h3>Send a message</h3><p>Use the Quote Builder or tap WhatsApp. Tell me about your business and the package you like.</p></div>
+    <div class="how-step"><span class="how-num">2</span><h3>Confirm the plan</h3><p>I reply on WhatsApp and we agree the scope, price and delivery time before any work starts.</p></div>
+    <div class="how-step"><span class="how-num">3</span><h3>I build it</h3><p>You send your text, photos and logo. I design and hand-code your site, and we adjust it together.</p></div>
+    <div class="how-step"><span class="how-num">4</span><h3>Launch</h3><p>Your site goes live on fast, secure hosting, ready for customers to find you and message you.</p></div>
+  </div>
+  <a href="#estimator" class="shiny-btn">Start With a Quote →</a>
+</section>
+
+<section class="faq-section" id="faq">
+  <h2 class="doors-heading">Questions people ask me</h2>
+  <p class="doors-sub">Quick answers before you message. Can’t find yours? Ask on WhatsApp.</p>
+  <div class="faq-list">
+<details class="faq-item"><summary><span>How long does it take?</span><i aria-hidden="true"></i></summary><p>A Landing Page is usually ready in 2–3 days. A Redesign takes 2–4 days, and a Business Website or Product Store takes 5–7 days. If you’re in a hurry, the 48h Express add-on speeds things up. These are targets, and they depend on you sending your text, photos and logo on time.</p></details>
+<details class="faq-item"><summary><span>Do I own the website?</span><i aria-hidden="true"></i></summary><p>Ownership and payment terms are agreed in writing, on WhatsApp or email, before any work starts, so you know exactly where you stand. You just need to confirm that the text, photos and logos you give me are yours to use.</p></details>
+<details class="faq-item"><summary><span>Is hosting included?</span><i aria-hidden="true"></i></summary><p>I launch your site on Netlify hosting with SSL security, so it loads fast and shows the secure padlock. What’s covered in your package, and the cost of an optional .IN domain, is confirmed with you on WhatsApp before work starts. There are no surprises later.</p></details>
+<details class="faq-item"><summary><span>What do you need from me?</span><i aria-hidden="true"></i></summary><p>Your business name, the text you want on the site, your photos and your logo, plus your city and business type. If you don’t have a logo yet, I can design one as an add-on. Don’t worry if some things aren’t ready. We can sort it out on WhatsApp.</p></details>
+<details class="faq-item"><summary><span>Will my website work on mobile?</span><i aria-hidden="true"></i></summary><p>Yes. Every package is 100% mobile responsive, so it looks and works properly on phones, tablets and computers. Most of your customers will open it from their phone first.</p></details>
+<details class="faq-item"><summary><span>How do I get started?</span><i aria-hidden="true"></i></summary><p>Fill in the Quote Builder on this page and press the button. It opens WhatsApp with your details already written, and you can read and edit the message before sending. You can also message me directly on WhatsApp or call.</p></details>
+  </div>
+  <div class="projects-cta"><span>Still have a question?</span><a href="https://wa.me/918200816762?text=Hello%20Hetvik" target="_blank" rel="noopener noreferrer" class="shiny-btn">Ask on WhatsApp →</a></div>
+</section>
+
 <section class="estimator-wrap" id="estimator">
   <div class="estimator-box" id="estimator-box">
     <div class="lamp-stage" id="lamp-stage">
@@ -431,7 +538,7 @@ body.lock{overflow:hidden}
       <a href="mailto:parmarhetvik1612@gmail.com" style="color:#FDE68A;font-size:.78rem;text-decoration:none">parmarhetvik1612@gmail.com</a>
     </div>
   </div>
-  <div class="footer-links"><a href="#hero">Overview</a><a href="#doors">Doors</a><a href="#projects">Projects</a><a href="#estimator">Estimator</a><a href="#" id="footer-terms">Terms</a></div>
+  <div class="footer-links"><a href="#hero">Overview</a><a href="#doors">Doors</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#estimator">Estimator</a><a href="#" id="footer-terms">Terms</a></div>
   <div style="display:flex;align-items:center;gap:.85rem;flex-wrap:wrap">
     <a href="tel:+918200816762" class="shiny-btn" style="padding:10px 18px;border-radius:12px;font-size:.82rem">CALL +91 8200816762</a>
     <a href="https://wa.me/918200816762?text=Hello%20Hetvik" target="_blank" rel="noopener noreferrer" class="shiny-btn" style="padding:10px 20px;border-radius:12px;font-size:.82rem">WHATSAPP DIRECT →</a>
@@ -739,7 +846,7 @@ addEventListener('scroll', () => {
 $('back-to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
 /* Scroll reveals */
-const targets = document.querySelectorAll('.doors-heading,.doors-sub,.door-frame,.door-detail-panel,.timeline-left,.time-card,.proj-card,.projects-cta,.estimator-box,.studio-footer');
+const targets = document.querySelectorAll('.doors-heading,.doors-sub,.door-frame,.door-detail-panel,.timeline-left,.time-card,.proj-card,.how-step,.faq-item,.projects-cta,.estimator-box,.studio-footer');
 targets.forEach(el => el.classList.add('scroll-reveal'));
 const io = new IntersectionObserver(entries => {
   let d = 0;
@@ -811,3 +918,4 @@ refreshPrices();
 </script>
 </body>
 </html>
+
